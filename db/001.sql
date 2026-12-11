@@ -1,0 +1,27 @@
+-- Run once as Neon database owner on a fresh development database.
+BEGIN;
+CREATE ROLE looma_runtime NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
+CREATE SCHEMA looma;
+REVOKE ALL ON SCHEMA looma FROM PUBLIC;
+CREATE FUNCTION looma.actor() RETURNS text LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('looma.actor',true),'') $$;
+CREATE TABLE looma.businesses(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),owner_id text NOT NULL,name text NOT NULL CHECK(length(name) BETWEEN 1 AND 120),created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE looma.members(business_id uuid REFERENCES looma.businesses(id) ON DELETE CASCADE,user_id text NOT NULL,role text NOT NULL CHECK(role IN ('staff','manager')),PRIMARY KEY(business_id,user_id));
+CREATE TABLE looma.leads(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),business_id uuid NOT NULL REFERENCES looma.businesses(id) ON DELETE CASCADE,name text NOT NULL CHECK(length(name) BETWEEN 1 AND 120),service text NOT NULL CHECK(length(service) BETWEEN 1 AND 120),stage text NOT NULL DEFAULT 'New Lead' CHECK(stage IN ('New Lead','Contacted','Qualified','Appointment Booked','Appointment Completed','Quote Sent','Won','Lost')),created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX leads_business_created ON looma.leads(business_id,created_at DESC);
+ALTER TABLE looma.businesses ENABLE ROW LEVEL SECURITY;
+ALTER TABLE looma.members ENABLE ROW LEVEL SECURITY;
+ALTER TABLE looma.leads ENABLE ROW LEVEL SECURITY;
+ALTER TABLE looma.businesses FORCE ROW LEVEL SECURITY;
+ALTER TABLE looma.members FORCE ROW LEVEL SECURITY;
+ALTER TABLE looma.leads FORCE ROW LEVEL SECURITY;
+CREATE POLICY member_self ON looma.members FOR SELECT TO looma_runtime USING(user_id=looma.actor());
+CREATE POLICY business_read ON looma.businesses FOR SELECT TO looma_runtime USING(owner_id=looma.actor() OR EXISTS(SELECT 1 FROM looma.members m WHERE m.business_id=businesses.id AND m.user_id=looma.actor()));
+CREATE POLICY business_create ON looma.businesses FOR INSERT TO looma_runtime WITH CHECK(owner_id=looma.actor());
+CREATE POLICY lead_read ON looma.leads FOR SELECT TO looma_runtime USING(EXISTS(SELECT 1 FROM looma.businesses b WHERE b.id=leads.business_id));
+CREATE POLICY lead_create ON looma.leads FOR INSERT TO looma_runtime WITH CHECK(EXISTS(SELECT 1 FROM looma.businesses b WHERE b.id=leads.business_id AND b.owner_id=looma.actor()));
+GRANT USAGE ON SCHEMA looma TO looma_runtime;
+REVOKE ALL ON FUNCTION looma.actor() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION looma.actor() TO looma_runtime;
+GRANT SELECT, INSERT ON looma.businesses,looma.leads TO looma_runtime;
+GRANT SELECT ON looma.members TO looma_runtime;
+COMMIT;

@@ -1,0 +1,1 @@
+The first release uses custom accessible HTML controls and Tailwind CSS. Install shadcn/ui with its current CLI after confirming the Next.js build; no untested generated component dependencies are included here.

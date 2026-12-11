@@ -1,0 +1,10 @@
+import {z} from 'zod';
+export const stages=['New Lead','Contacted','Qualified','Appointment Booked','Appointment Completed','Quote Sent','Won','Lost'] as const;
+export const priorities=['Low','Medium','High','Urgent'] as const;
+export const uuid=z.string().uuid();
+export const label=z.string().trim().min(1).max(120);
+export const revision=z.coerce.number().int().positive().max(2147483647);
+const optionalText=(max:number)=>z.string().trim().max(max).default('');
+import {validDate} from './crm-helpers';
+export {quoteToCents,validDate,pageSize,pageNumber,escapeLike,money} from './crm-helpers';
+export const leadInput=z.object({businessId:uuid,name:label,service:label,email:optionalText(254).refine(v=>!v||z.string().email().safeParse(v).success,'Invalid email'),phone:optionalText(50),address:optionalText(500),priority:z.enum(priorities),stage:z.enum(stages),currency:z.enum(['CAD','USD']),quote:z.string().trim().max(12).refine(v=>!v||/^\d{1,9}(\.\d{1,2})?$/.test(v),'Invalid quote'),followUp:z.string().refine(v=>!v||validDate(v),'Invalid date'),notes:optionalText(10000)});
