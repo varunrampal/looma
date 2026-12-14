@@ -1,271 +1,337 @@
+Looma v2.0.3 validation
+35 files; 0 syntax errors
+Full dependency typecheck/build, live SQL, browser and email tests NOT run (no dependencies, DNS to npm registry unavailable, no PostgreSQL server/Neon access).
 
-> looma@2.0.2 test
+> looma@2.0.3 test
 > node --experimental-strip-types --test tests/*.test.mjs
 
 TAP version 13
-# (node:1911) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:1393) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
-# (node:1911) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/looma_v2022/looma/lib/capture-helpers.ts is not specified and it doesn't parse as CommonJS.
+# (node:1393) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/looma_v203/looma/lib/automation.ts is not specified and it doesn't parse as CommonJS.
 # Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
-# To eliminate this warning, add "type": "module" to /mnt/data/looma_v2022/looma/package.json.
-# Subtest: validated data trims and normalizes email, marketing off by default
-ok 1 - validated data trims and normalizes email, marketing off by default
+# To eliminate this warning, add "type": "module" to /mnt/data/looma_v203/looma/package.json.
+# Subtest: wall time converts with seasonal offsets
+ok 1 - wall time converts with seasonal offsets
   ---
-  duration_ms: 1.864448
+  duration_ms: 14.481982
+  type: 'test'
+  ...
+# Subtest: DST missing and repeated times rejected
+ok 2 - DST missing and repeated times rejected
+  ---
+  duration_ms: 1.194802
+  type: 'test'
+  ...
+# Subtest: calendar ranges start Monday, cover month and roll years
+ok 3 - calendar ranges start Monday, cover month and roll years
+  ---
+  duration_ms: 0.82905
+  type: 'test'
+  ...
+# Subtest: mail retry classification
+ok 4 - mail retry classification
+  ---
+  duration_ms: 0.128244
+  type: 'test'
+  ...
+# Subtest: all automation rules have default wording
+ok 5 - all automation rules have default wording
+  ---
+  duration_ms: 0.216306
+  type: 'test'
+  ...
+# Subtest: migration is additive and uses database-level conflict constraints
+ok 6 - migration is additive and uses database-level conflict constraints
+  ---
+  duration_ms: 0.792545
+  type: 'test'
+  ...
+# Subtest: worker queue has durable leases and bounded retries
+ok 7 - worker queue has durable leases and bounded retries
+  ---
+  duration_ms: 1.062803
+  type: 'test'
+  ...
+# Subtest: cron requires secret and disabled-by-default email delivery
+ok 8 - cron requires secret and disabled-by-default email delivery
+  ---
+  duration_ms: 0.326853
+  type: 'test'
+  ...
+# Subtest: CRM links to appointment editor and retains capture and team navigation
+ok 9 - CRM links to appointment editor and retains capture and team navigation
+  ---
+  duration_ms: 0.458752
+  type: 'test'
+  ...
+# Subtest: customer delivery verifies original receipt email and excludes its hash from provider payload
+ok 10 - customer delivery verifies original receipt email and excludes its hash from provider payload
+  ---
+  duration_ms: 0.451841
+  type: 'test'
+  ...
+# (node:1394) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:1394) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/looma_v203/looma/lib/capture-helpers.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/looma_v203/looma/package.json.
+# Subtest: validated data trims and normalizes email, marketing off by default
+ok 11 - validated data trims and normalizes email, marketing off by default
+  ---
+  duration_ms: 1.263706
   type: 'test'
   ...
 # Subtest: consent must be explicit, stale revision and honeypot rejected
-ok 2 - consent must be explicit, stale revision and honeypot rejected
+ok 12 - consent must be explicit, stale revision and honeypot rejected
   ---
-  duration_ms: 0.521235
+  duration_ms: 0.312942
   type: 'test'
   ...
 # Subtest: rejects unlisted service, invalid email, long details, missing token, malformed shape
-ok 3 - rejects unlisted service, invalid email, long details, missing token, malformed shape
+ok 13 - rejects unlisted service, invalid email, long details, missing token, malformed shape
   ---
-  duration_ms: 0.49775
+  duration_ms: 0.385942
   type: 'test'
   ...
 # Subtest: hidden fields stripped and marketing consent requires explicit true
-ok 4 - hidden fields stripped and marketing consent requires explicit true
+ok 14 - hidden fields stripped and marketing consent requires explicit true
   ---
-  duration_ms: 0.336957
+  duration_ms: 0.197938
   type: 'test'
   ...
 # Subtest: duplicate fingerprint ignores source but distinguishes actual enquiries and consent
-ok 5 - duplicate fingerprint ignores source but distinguishes actual enquiries and consent
+ok 15 - duplicate fingerprint ignores source but distinguishes actual enquiries and consent
   ---
-  duration_ms: 0.526093
+  duration_ms: 0.353172
   type: 'test'
   ...
 # Subtest: builder sanitizes service lines and rejects unsafe privacy links
-ok 6 - builder sanitizes service lines and rejects unsafe privacy links
+ok 16 - builder sanitizes service lines and rejects unsafe privacy links
   ---
-  duration_ms: 1.625689
+  duration_ms: 1.208142
   type: 'test'
   ...
 # Subtest: real CAPTCHA requires success, matching hostname and action; test mode still checks success
-ok 7 - real CAPTCHA requires success, matching hostname and action; test mode still checks success
+ok 17 - real CAPTCHA requires success, matching hostname and action; test mode still checks success
   ---
-  duration_ms: 0.393603
+  duration_ms: 0.244719
   type: 'test'
   ...
 # Subtest: public role uses only parameterized entrypoints and requires strict role and TLS
-ok 8 - public role uses only parameterized entrypoints and requires strict role and TLS
+ok 18 - public role uses only parameterized entrypoints and requires strict role and TLS
   ---
-  duration_ms: 0.899635
+  duration_ms: 0.445853
   type: 'test'
   ...
 # Subtest: migration is additive, forced RLS, scoped public function and transactional dedup
-ok 9 - migration is additive, forced RLS, scoped public function and transactional dedup
+ok 19 - migration is additive, forced RLS, scoped public function and transactional dedup
   ---
-  duration_ms: 1.24176
+  duration_ms: 1.50525
   type: 'test'
   ...
 # Subtest: API validates before insert and emits generic receipt response
-ok 10 - API validates before insert and emits generic receipt response
+ok 20 - API validates before insert and emits generic receipt response
   ---
-  duration_ms: 3.273711
+  duration_ms: 0.625153
   type: 'test'
   ...
 # Subtest: mail is post-commit, scoped and never contains untrusted visitor text
-ok 11 - mail is post-commit, scoped and never contains untrusted visitor text
+ok 21 - mail is post-commit, scoped and never contains untrusted visitor text
   ---
-  duration_ms: 0.350799
+  duration_ms: 1.800596
   type: 'test'
   ...
 # Subtest: owner-only form editor and withdrawals retain original receipt
-ok 12 - owner-only form editor and withdrawals retain original receipt
+ok 22 - owner-only form editor and withdrawals retain original receipt
   ---
-  duration_ms: 0.271759
+  duration_ms: 0.374094
   type: 'test'
   ...
-# (node:1912) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:1395) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
-# (node:1912) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/looma_v2022/looma/lib/crm-helpers.ts is not specified and it doesn't parse as CommonJS.
+# (node:1395) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/looma_v203/looma/lib/crm-helpers.ts is not specified and it doesn't parse as CommonJS.
 # Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
-# To eliminate this warning, add "type": "module" to /mnt/data/looma_v2022/looma/package.json.
+# To eliminate this warning, add "type": "module" to /mnt/data/looma_v203/looma/package.json.
 # Subtest: quote amounts are converted to exact integer cents
-ok 13 - quote amounts are converted to exact integer cents
+ok 23 - quote amounts are converted to exact integer cents
   ---
-  duration_ms: 1.397344
+  duration_ms: 1.517859
   type: 'test'
   ...
 # Subtest: calendar dates reject invalid dates
-ok 14 - calendar dates reject invalid dates
+ok 24 - calendar dates reject invalid dates
   ---
-  duration_ms: 0.804221
+  duration_ms: 0.581617
   type: 'test'
   ...
 # Subtest: page inputs are bounded and search wildcard literals escaped
-ok 15 - page inputs are bounded and search wildcard literals escaped
+ok 25 - page inputs are bounded and search wildcard literals escaped
   ---
-  duration_ms: 0.327503
+  duration_ms: 0.221794
   type: 'test'
   ...
 # Subtest: currencies are individually labeled
-ok 16 - currencies are individually labeled
+ok 26 - currencies are individually labeled
   ---
-  duration_ms: 13.019481
+  duration_ms: 11.982973
   type: 'test'
   ...
 # Subtest: migration is additive and atomic; audit RLS is forced
-ok 17 - migration is additive and atomic; audit RLS is forced
+ok 27 - migration is additive and atomic; audit RLS is forced
   ---
-  duration_ms: 0.919595
+  duration_ms: 0.540275
   type: 'test'
   ...
 # Subtest: all lead mutation predicates include tenant and optimistic revision
-ok 18 - all lead mutation predicates include tenant and optimistic revision
+ok 28 - all lead mutation predicates include tenant and optimistic revision
   ---
-  duration_ms: 0.686624
+  duration_ms: 0.277568
   type: 'test'
   ...
 # Subtest: proxy and SSL fixes present
-ok 19 - proxy and SSL fixes present
+ok 29 - proxy and SSL fixes present
   ---
-  duration_ms: 0.536848
+  duration_ms: 0.251489
   type: 'test'
   ...
 # Subtest: pagination and filters query server side
-ok 20 - pagination and filters query server side
+ok 30 - pagination and filters query server side
   ---
-  duration_ms: 0.263267
+  duration_ms: 0.161804
   type: 'test'
   ...
-# (node:1913) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (node:1426) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
-# (node:1913) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/looma_v2022/looma/lib/experience.ts is not specified and it doesn't parse as CommonJS.
+# (node:1426) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/looma_v203/looma/lib/experience.ts is not specified and it doesn't parse as CommonJS.
 # Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
-# To eliminate this warning, add "type": "module" to /mnt/data/looma_v2022/looma/package.json.
+# To eliminate this warning, add "type": "module" to /mnt/data/looma_v203/looma/package.json.
 # Subtest: sort input uses a fixed allowlist
-ok 21 - sort input uses a fixed allowlist
+ok 31 - sort input uses a fixed allowlist
   ---
-  duration_ms: 1.425027
+  duration_ms: 0.746456
   type: 'test'
   ...
 # Subtest: time zones reflect daylight saving and day boundaries
-ok 22 - time zones reflect daylight saving and day boundaries
+ok 32 - time zones reflect daylight saving and day boundaries
   ---
-  duration_ms: 20.739519
+  duration_ms: 14.857898
   type: 'test'
   ...
 # Subtest: unread only applies to active public leads not yet reviewed
-ok 23 - unread only applies to active public leads not yet reviewed
+ok 33 - unread only applies to active public leads not yet reviewed
   ---
-  duration_ms: 0.392962
+  duration_ms: 0.215906
   type: 'test'
   ...
 # Subtest: consent labels distinguish missing, granted and denied
-ok 24 - consent labels distinguish missing, granted and denied
+ok 34 - consent labels distinguish missing, granted and denied
   ---
-  duration_ms: 0.28521
+  duration_ms: 0.207363
   type: 'test'
   ...
 # Subtest: quick links restrict schemes and reject unsafe recipient input
-ok 25 - quick links restrict schemes and reject unsafe recipient input
+ok 35 - quick links restrict schemes and reject unsafe recipient input
   ---
-  duration_ms: 0.62412
+  duration_ms: 0.450329
   type: 'test'
   ...
 # Subtest: additive review migration forces RLS and restricted grants
-ok 26 - additive review migration forces RLS and restricted grants
+ok 36 - additive review migration forces RLS and restricted grants
   ---
-  duration_ms: 1.005976
+  duration_ms: 0.608417
   type: 'test'
   ...
 # Subtest: review action is tenant scoped and never edits lead revision or stage
-ok 27 - review action is tenant scoped and never edits lead revision or stage
+ok 37 - review action is tenant scoped and never edits lead revision or stage
   ---
-  duration_ms: 0.540764
+  duration_ms: 0.31186
   type: 'test'
   ...
 # Subtest: UI keeps all actions and tabs, explicit review, mobile cards and server sorting
-ok 28 - UI keeps all actions and tabs, explicit review, mobile cards and server sorting
+ok 38 - UI keeps all actions and tabs, explicit review, mobile cards and server sorting
   ---
-  duration_ms: 1.029941
+  duration_ms: 0.390398
   type: 'test'
   ...
 # Subtest: original consent receipt stays owner-only and exposes no fingerprint or email hash
-ok 29 - original consent receipt stays owner-only and exposes no fingerprint or email hash
+ok 39 - original consent receipt stays owner-only and exposes no fingerprint or email hash
   ---
-  duration_ms: 2.172753
+  duration_ms: 1.419691
   type: 'test'
   ...
 # Subtest: invites use verified server email and transaction-local context
-ok 30 - invites use verified server email and transaction-local context
+ok 40 - invites use verified server email and transaction-local context
   ---
-  duration_ms: 1.224945
+  duration_ms: 1.028201
   type: 'test'
   ...
 # Subtest: migration blocks direct grants and binds acceptance to email, expiry and revocation
-ok 31 - migration blocks direct grants and binds acceptance to email, expiry and revocation
+ok 41 - migration blocks direct grants and binds acceptance to email, expiry and revocation
   ---
-  duration_ms: 0.291028
+  duration_ms: 0.517991
   type: 'test'
   ...
 # Subtest: email delivery keeps key server-side and uses configured origin
-ok 32 - email delivery keeps key server-side and uses configured origin
+ok 42 - email delivery keeps key server-side and uses configured origin
   ---
-  duration_ms: 2.685294
+  duration_ms: 1.232569
   type: 'test'
   ...
 # Subtest: old account-ID invite interface removed; lead hotfix retained
-ok 33 - old account-ID invite interface removed; lead hotfix retained
+ok 43 - old account-ID invite interface removed; lead hotfix retained
   ---
-  duration_ms: 0.406693
+  duration_ms: 0.353093
   type: 'test'
   ...
 # Subtest: built-in is default; custom links optional
-ok 34 - built-in is default; custom links optional
+ok 44 - built-in is default; custom links optional
   ---
-  duration_ms: 1.394921
+  duration_ms: 0.88816
   type: 'test'
   ...
 # Subtest: migration retains old receipts and saves notice snapshot with submission
-ok 35 - migration retains old receipts and saves notice snapshot with submission
+ok 45 - migration retains old receipts and saves notice snapshot with submission
   ---
-  duration_ms: 2.224541
+  duration_ms: 1.578711
   type: 'test'
   ...
 # Subtest: notice is exposed only on published forms and never exposes notification address by default
-ok 36 - notice is exposed only on published forms and never exposes notification address by default
+ok 46 - notice is exposed only on published forms and never exposes notification address by default
   ---
-  duration_ms: 0.4585
+  duration_ms: 0.388706
   type: 'test'
   ...
 # Subtest: RLS enabled and forced on all tenant tables
-ok 37 - RLS enabled and forced on all tenant tables
+ok 47 - RLS enabled and forced on all tenant tables
   ---
-  duration_ms: 1.756506
+  duration_ms: 1.031545
   type: 'test'
   ...
 # Subtest: runtime identity scoped to transaction and role checked
-ok 38 - runtime identity scoped to transaction and role checked
+ok 48 - runtime identity scoped to transaction and role checked
   ---
-  duration_ms: 0.514084
+  duration_ms: 0.381626
   type: 'test'
   ...
 # Subtest: mutations derive identity on server
-ok 39 - mutations derive identity on server
+ok 49 - mutations derive identity on server
   ---
-  duration_ms: 1.284945
+  duration_ms: 1.234682
   type: 'test'
   ...
 # Subtest: secrets ignored
-ok 40 - secrets ignored
+ok 50 - secrets ignored
   ---
-  duration_ms: 0.265179
+  duration_ms: 0.193071
   type: 'test'
   ...
-1..40
-# tests 40
+1..50
+# tests 50
 # suites 0
-# pass 40
+# pass 50
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 314.961762
-
-Syntax transpilation: 29 files, 0 errors. Not full typecheck or build.
+# duration_ms 318.619033

@@ -1,3 +1,7 @@
+# Latest upgrade: Looma v2.0.3
+
+Existing v2.0.2.2 installations: follow [AUTOMATION-UPGRADE.md](AUTOMATION-UPGRADE.md), applying only migration 007. Fresh installations must apply migrations 001–007 in order; previous setup guides are retained below.
+
 # Looma v2.0.2
 
 **Existing installations:** read [CAPTURE-UPGRADE.md](CAPTURE-UPGRADE.md) first. Do not rerun earlier migrations. For the latest feature instructions and security tests, use that guide. The original foundation setup follows as reference.
