@@ -1,12 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {localStamp,localInstant,dayShift,validDay,calendarRange,retryable,kinds,ruleInfo} from '../lib/automation.ts';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-test('wall time converts with seasonal offsets',()=>{assert.equal(localInstant('2026-12-10T09:00','America/Vancouver'),'2026-12-10T16:00:00.000Z');assert.equal(localInstant('2026-07-10T09:00','America/Vancouver'),'2026-07-10T16:00:00.000Z');assert.equal(localStamp('2026-07-10T16:00:00Z','America/Vancouver'),'2026-07-10T09:00')});
-test('DST missing and repeated times rejected', () => {
-    assert.equal(localInstant('2026-03-08T02:30', 'America/Los_Angeles'), null);
-    assert.equal(localInstant('2026-11-01T01:30', 'America/Los_Angeles'), null);
-    assert.equal(localInstant('2026-02-30T10:00', 'UTC'), null);
-    assert.equal(localInstant('no', 'UTC'), null);
-});test('calendar ranges start Monday, cover month and roll years',()=>{assert.deepEqual(calendarRange('2026-12-10','month'),{start:'2026-11-30',end:'2027-01-11'});assert.deepEqual(calendarRange('2026-12-10','week'),{start:'2026-12-07',end:'2026-12-14'});assert.equal(dayShift('2026-12-31',1),'2027-01-01');assert.equal(validDay('2026-02-29'),false);assert.equal(validDay('2028-02-29'),true)});
+test('wall time converts with seasonal offsets',()=>{assert.equal(localInstant('2026-12-10T09:00','America/Los_Angeles'),'2026-12-10T17:00:00.000Z');assert.equal(localInstant('2026-07-10T09:00','America/Los_Angeles'),'2026-07-10T16:00:00.000Z');assert.equal(localStamp('2026-07-10T16:00:00Z','America/Los_Angeles'),'2026-07-10T09:00')});
+test('DST missing and repeated times rejected',()=>{assert.equal(localInstant('2026-03-08T02:30','America/Los_Angeles'),null);assert.equal(localInstant('2026-11-01T01:30','America/Los_Angeles'),null);assert.equal(localInstant('2026-02-30T10:00','UTC'),null);assert.equal(localInstant('no','UTC'),null)});
+test('calendar ranges start Monday, cover month and roll years',()=>{assert.deepEqual(calendarRange('2026-12-10','month'),{start:'2026-11-30',end:'2027-01-11'});assert.deepEqual(calendarRange('2026-12-10','week'),{start:'2026-12-07',end:'2026-12-14'});assert.equal(dayShift('2026-12-31',1),'2027-01-01');assert.equal(validDay('2026-02-29'),false);assert.equal(validDay('2028-02-29'),true)});
 test('mail retry classification',()=>{for(const n of [408,409,429,500,503])assert.equal(retryable(n),true);for(const n of [200,400,401,403,422])assert.equal(retryable(n),false)});
 test('all automation rules have default wording',()=>{for(const k of kinds){assert.ok(ruleInfo[k].body);assert.ok(ruleInfo[k].subject)}});
 test('migration is additive and uses database-level conflict constraints',()=>{const s=read('db/007_automation.sql');assert.match(s,/EXCLUDE USING gist/);assert.match(s,/one_active_appointment/);assert.match(s,/FORCE ROW LEVEL SECURITY/);assert.doesNotMatch(s,/DROP TABLE|TRUNCATE/i);assert.match(s,/IF NOT looma.booking_member/);assert.match(s,/IF NOT looma.is_owner/)});

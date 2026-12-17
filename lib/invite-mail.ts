@@ -3,7 +3,7 @@ export function invitationMessage(email:string,business:string,role:string){
  const origin=new URL(process.env.SITE_URL||'http://localhost:3000');
  if(origin.protocol!=='https:'&&!(origin.protocol==='http:'&&origin.hostname==='localhost'))throw new Error('Invalid SITE_URL');
  const link=new URL('/dashboard',origin).href;
- const subject='Your Looma workspace invitation';
+ const subject='Your Looma company invitation';
  const body=`You have been invited to join ${business} on Looma as ${role}.\n\nOpen ${link} and sign in with the Google account matching this email address. Select Accept invitation. Your invitation expires after 7 days.\n\nIf you did not expect this invitation, ignore this email.`;
  return {subject,body,mailto:`mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`};
 }

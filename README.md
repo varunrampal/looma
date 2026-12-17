@@ -1,3 +1,7 @@
+# Latest upgrade: Company branding
+
+Existing databases: apply [db/009_branding.sql](db/009_branding.sql) once as the migration owner after migration 008. It adds tenant-scoped company branding, retains existing capture form colors as overrides and gives newly created forms the company color by default.
+
 # Latest upgrade: Looma v2.0.3
 
 Existing v2.0.2.2 installations: follow [AUTOMATION-UPGRADE.md](AUTOMATION-UPGRADE.md), applying only migration 007. Fresh installations must apply migrations 001–007 in order; previous setup guides are retained below.

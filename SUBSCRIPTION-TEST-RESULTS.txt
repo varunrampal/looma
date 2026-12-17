@@ -1,0 +1,5 @@
+Looma v2.0.3.2
+npm test: 63 passed, 0 failed (56 existing + 7 new helper/source checks).
+Changed TS/TSX syntax validation: 3 files, 0 errors.
+Full dependency-based TypeScript check, production build, browser and live account checks: not run (dependencies and live credentials not available in this environment).
+No database migrations or payment integration changes.

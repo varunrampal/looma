@@ -1,0 +1,469 @@
+
+> looma@2.0.3 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:2599) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2599) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/usddev/looma/lib/automation.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/usddev/looma/package.json.
+# Subtest: wall time converts with seasonal offsets
+ok 1 - wall time converts with seasonal offsets
+  ---
+  duration_ms: 25.531487
+  type: 'test'
+  ...
+# Subtest: DST missing and repeated times rejected
+ok 2 - DST missing and repeated times rejected
+  ---
+  duration_ms: 2.017261
+  type: 'test'
+  ...
+# Subtest: calendar ranges start Monday, cover month and roll years
+ok 3 - calendar ranges start Monday, cover month and roll years
+  ---
+  duration_ms: 1.352559
+  type: 'test'
+  ...
+# Subtest: mail retry classification
+ok 4 - mail retry classification
+  ---
+  duration_ms: 0.686464
+  type: 'test'
+  ...
+# Subtest: all automation rules have default wording
+ok 5 - all automation rules have default wording
+  ---
+  duration_ms: 0.399973
+  type: 'test'
+  ...
+# Subtest: migration is additive and uses database-level conflict constraints
+ok 6 - migration is additive and uses database-level conflict constraints
+  ---
+  duration_ms: 1.06845
+  type: 'test'
+  ...
+# Subtest: worker queue has durable leases and bounded retries
+ok 7 - worker queue has durable leases and bounded retries
+  ---
+  duration_ms: 0.458902
+  type: 'test'
+  ...
+# Subtest: cron requires secret and disabled-by-default email delivery
+ok 8 - cron requires secret and disabled-by-default email delivery
+  ---
+  duration_ms: 0.740115
+  type: 'test'
+  ...
+# Subtest: CRM links to appointment editor and retains capture and team navigation
+ok 9 - CRM links to appointment editor and retains capture and team navigation
+  ---
+  duration_ms: 0.746645
+  type: 'test'
+  ...
+# Subtest: customer delivery verifies original receipt email and excludes its hash from provider payload
+ok 10 - customer delivery verifies original receipt email and excludes its hash from provider payload
+  ---
+  duration_ms: 0.705864
+  type: 'test'
+  ...
+# (node:2600) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2600) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/usddev/looma/lib/capture-helpers.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/usddev/looma/package.json.
+# Subtest: validated data trims and normalizes email, marketing off by default
+ok 11 - validated data trims and normalizes email, marketing off by default
+  ---
+  duration_ms: 1.474883
+  type: 'test'
+  ...
+# Subtest: consent must be explicit, stale revision and honeypot rejected
+ok 12 - consent must be explicit, stale revision and honeypot rejected
+  ---
+  duration_ms: 0.409447
+  type: 'test'
+  ...
+# Subtest: rejects unlisted service, invalid email, long details, missing token, malformed shape
+ok 13 - rejects unlisted service, invalid email, long details, missing token, malformed shape
+  ---
+  duration_ms: 0.432912
+  type: 'test'
+  ...
+# Subtest: hidden fields stripped and marketing consent requires explicit true
+ok 14 - hidden fields stripped and marketing consent requires explicit true
+  ---
+  duration_ms: 0.213612
+  type: 'test'
+  ...
+# Subtest: duplicate fingerprint ignores source but distinguishes actual enquiries and consent
+ok 15 - duplicate fingerprint ignores source but distinguishes actual enquiries and consent
+  ---
+  duration_ms: 0.619975
+  type: 'test'
+  ...
+# Subtest: builder sanitizes service lines and rejects unsafe privacy links
+ok 16 - builder sanitizes service lines and rejects unsafe privacy links
+  ---
+  duration_ms: 1.520092
+  type: 'test'
+  ...
+# Subtest: real CAPTCHA requires success, matching hostname and action; test mode still checks success
+ok 17 - real CAPTCHA requires success, matching hostname and action; test mode still checks success
+  ---
+  duration_ms: 0.49127
+  type: 'test'
+  ...
+# Subtest: public role uses only parameterized entrypoints and requires strict role and TLS
+ok 18 - public role uses only parameterized entrypoints and requires strict role and TLS
+  ---
+  duration_ms: 1.818361
+  type: 'test'
+  ...
+# Subtest: migration is additive, forced RLS, scoped public function and transactional dedup
+ok 19 - migration is additive, forced RLS, scoped public function and transactional dedup
+  ---
+  duration_ms: 1.125256
+  type: 'test'
+  ...
+# Subtest: API validates before insert and emits generic receipt response
+ok 20 - API validates before insert and emits generic receipt response
+  ---
+  duration_ms: 2.972902
+  type: 'test'
+  ...
+# Subtest: mail is post-commit, scoped and never contains untrusted visitor text
+ok 21 - mail is post-commit, scoped and never contains untrusted visitor text
+  ---
+  duration_ms: 0.424891
+  type: 'test'
+  ...
+# Subtest: owner-only form editor and withdrawals retain original receipt
+ok 22 - owner-only form editor and withdrawals retain original receipt
+  ---
+  duration_ms: 0.407905
+  type: 'test'
+  ...
+# (node:2601) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2601) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/usddev/looma/lib/crm-helpers.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/usddev/looma/package.json.
+# Subtest: quote amounts are converted to exact integer cents
+ok 23 - quote amounts are converted to exact integer cents
+  ---
+  duration_ms: 1.76417
+  type: 'test'
+  ...
+# Subtest: calendar dates reject invalid dates
+ok 24 - calendar dates reject invalid dates
+  ---
+  duration_ms: 0.749079
+  type: 'test'
+  ...
+# Subtest: page inputs are bounded and search wildcard literals escaped
+ok 25 - page inputs are bounded and search wildcard literals escaped
+  ---
+  duration_ms: 2.418186
+  type: 'test'
+  ...
+# Subtest: currencies are individually labeled
+ok 26 - currencies are individually labeled
+  ---
+  duration_ms: 36.208944
+  type: 'test'
+  ...
+# Subtest: migration is additive and atomic; audit RLS is forced
+ok 27 - migration is additive and atomic; audit RLS is forced
+  ---
+  duration_ms: 1.014709
+  type: 'test'
+  ...
+# Subtest: all lead mutation predicates include tenant and optimistic revision
+ok 28 - all lead mutation predicates include tenant and optimistic revision
+  ---
+  duration_ms: 0.509298
+  type: 'test'
+  ...
+# Subtest: proxy and SSL fixes present
+ok 29 - proxy and SSL fixes present
+  ---
+  duration_ms: 0.520555
+  type: 'test'
+  ...
+# Subtest: pagination and filters query server side
+ok 30 - pagination and filters query server side
+  ---
+  duration_ms: 0.528847
+  type: 'test'
+  ...
+# (node:2632) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2632) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/usddev/looma/lib/entitlements.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/usddev/looma/package.json.
+# Subtest: company limits match product plans
+ok 31 - company limits match product plans
+  ---
+  duration_ms: 2.422699
+  type: 'test'
+  ...
+# Subtest: first company creates trial and creation serialized by owner
+ok 32 - first company creates trial and creation serialized by owner
+  ---
+  duration_ms: 0.473872
+  type: 'test'
+  ...
+# Subtest: migration additive and legacy access retained
+ok 33 - migration additive and legacy access retained
+  ---
+  duration_ms: 0.287242
+  type: 'test'
+  ...
+# Subtest: expiry guards capture and worker delivery
+ok 34 - expiry guards capture and worker delivery
+  ---
+  duration_ms: 0.477968
+  type: 'test'
+  ...
+# Subtest: admin function not granted to application roles
+ok 35 - admin function not granted to application roles
+  ---
+  duration_ms: 0.359981
+  type: 'test'
+  ...
+# Subtest: owner export and company status
+ok 36 - owner export and company status
+  ---
+  duration_ms: 1.044859
+  type: 'test'
+  ...
+# (node:2633) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2633) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/usddev/looma/lib/experience.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/usddev/looma/package.json.
+# Subtest: sort input uses a fixed allowlist
+ok 37 - sort input uses a fixed allowlist
+  ---
+  duration_ms: 1.162877
+  type: 'test'
+  ...
+# Subtest: time zones reflect daylight saving and day boundaries
+ok 38 - time zones reflect daylight saving and day boundaries
+  ---
+  duration_ms: 21.227684
+  type: 'test'
+  ...
+# Subtest: unread only applies to active public leads not yet reviewed
+ok 39 - unread only applies to active public leads not yet reviewed
+  ---
+  duration_ms: 0.243706
+  type: 'test'
+  ...
+# Subtest: consent labels distinguish missing, granted and denied
+ok 40 - consent labels distinguish missing, granted and denied
+  ---
+  duration_ms: 0.166119
+  type: 'test'
+  ...
+# Subtest: quick links restrict schemes and reject unsafe recipient input
+ok 41 - quick links restrict schemes and reject unsafe recipient input
+  ---
+  duration_ms: 0.47255
+  type: 'test'
+  ...
+# Subtest: additive review migration forces RLS and restricted grants
+ok 42 - additive review migration forces RLS and restricted grants
+  ---
+  duration_ms: 0.821554
+  type: 'test'
+  ...
+# Subtest: review action is tenant scoped and never edits lead revision or stage
+ok 43 - review action is tenant scoped and never edits lead revision or stage
+  ---
+  duration_ms: 0.330376
+  type: 'test'
+  ...
+# Subtest: UI keeps all actions and tabs, explicit review, mobile cards and server sorting
+ok 44 - UI keeps all actions and tabs, explicit review, mobile cards and server sorting
+  ---
+  duration_ms: 1.500284
+  type: 'test'
+  ...
+# Subtest: original consent receipt stays owner-only and exposes no fingerprint or email hash
+ok 45 - original consent receipt stays owner-only and exposes no fingerprint or email hash
+  ---
+  duration_ms: 0.908925
+  type: 'test'
+  ...
+# Subtest: invites use verified server email and transaction-local context
+ok 46 - invites use verified server email and transaction-local context
+  ---
+  duration_ms: 1.994186
+  type: 'test'
+  ...
+# Subtest: migration blocks direct grants and binds acceptance to email, expiry and revocation
+ok 47 - migration blocks direct grants and binds acceptance to email, expiry and revocation
+  ---
+  duration_ms: 0.549475
+  type: 'test'
+  ...
+# Subtest: email delivery keeps key server-side and uses configured origin
+ok 48 - email delivery keeps key server-side and uses configured origin
+  ---
+  duration_ms: 2.51714
+  type: 'test'
+  ...
+# Subtest: old account-ID invite interface removed; lead hotfix retained
+ok 49 - old account-ID invite interface removed; lead hotfix retained
+  ---
+  duration_ms: 1.589347
+  type: 'test'
+  ...
+# (node:2665) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2665) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/usddev/looma/lib/subscription.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/usddev/looma/package.json.
+# Subtest: subscription catalogue and interface use USD only
+ok 50 - subscription catalogue and interface use USD only
+  ---
+  duration_ms: 19.4277
+  type: 'test'
+  ...
+# Subtest: all three billing options have exact totals and savings
+ok 51 - all three billing options have exact totals and savings
+  ---
+  duration_ms: 0.378298
+  type: 'test'
+  ...
+# Subtest: calculator selects smallest adequate plan and rejects unsupported counts
+ok 52 - calculator selects smallest adequate plan and rejects unsupported counts
+  ---
+  duration_ms: 0.278398
+  type: 'test'
+  ...
+# Subtest: comparison filters equal rows and hides empty groups
+ok 53 - comparison filters equal rows and hides empty groups
+  ---
+  duration_ms: 1.029116
+  type: 'test'
+  ...
+# Subtest: comparison is accessible and sticky within scroll region
+ok 54 - comparison is accessible and sticky within scroll region
+  ---
+  duration_ms: 0.558649
+  type: 'test'
+  ...
+# Subtest: shared controls drive cards matrix review and calculator without payment mutation
+ok 55 - shared controls drive cards matrix review and calculator without payment mutation
+  ---
+  duration_ms: 0.381894
+  type: 'test'
+  ...
+# Subtest: roadmap items cannot be presented as included
+ok 56 - roadmap items cannot be presented as included
+  ---
+  duration_ms: 0.210716
+  type: 'test'
+  ...
+# Subtest: built-in is default; custom links optional
+ok 57 - built-in is default; custom links optional
+  ---
+  duration_ms: 1.277629
+  type: 'test'
+  ...
+# Subtest: migration retains old receipts and saves notice snapshot with submission
+ok 58 - migration retains old receipts and saves notice snapshot with submission
+  ---
+  duration_ms: 2.192813
+  type: 'test'
+  ...
+# Subtest: notice is exposed only on published forms and never exposes notification address by default
+ok 59 - notice is exposed only on published forms and never exposes notification address by default
+  ---
+  duration_ms: 0.406451
+  type: 'test'
+  ...
+# Subtest: RLS enabled and forced on all tenant tables
+ok 60 - RLS enabled and forced on all tenant tables
+  ---
+  duration_ms: 1.956959
+  type: 'test'
+  ...
+# Subtest: runtime identity scoped to transaction and role checked
+ok 61 - runtime identity scoped to transaction and role checked
+  ---
+  duration_ms: 0.363456
+  type: 'test'
+  ...
+# Subtest: mutations derive identity on server
+ok 62 - mutations derive identity on server
+  ---
+  duration_ms: 1.901707
+  type: 'test'
+  ...
+# Subtest: secrets ignored
+ok 63 - secrets ignored
+  ---
+  duration_ms: 0.143195
+  type: 'test'
+  ...
+# (node:2693) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:2693) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/usddev/looma/lib/subscription.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /mnt/data/usddev/looma/package.json.
+# Subtest: catalogue matches enforced paid company allowances
+ok 64 - catalogue matches enforced paid company allowances
+  ---
+  duration_ms: 0.916266
+  type: 'test'
+  ...
+# Subtest: annual and monthly prices use exact cents
+ok 65 - annual and monthly prices use exact cents
+  ---
+  duration_ms: 0.859982
+  type: 'test'
+  ...
+# Subtest: plan and billing query values allowlisted
+ok 66 - plan and billing query values allowlisted
+  ---
+  duration_ms: 0.231929
+  type: 'test'
+  ...
+# Subtest: lower plan cannot accommodate excess companies
+ok 67 - lower plan cannot accommodate excess companies
+  ---
+  duration_ms: 0.192178
+  type: 'test'
+  ...
+# Subtest: pricing route reads only own account; no payment or entitlement mutation
+ok 68 - pricing route reads only own account; no payment or entitlement mutation
+  ---
+  duration_ms: 0.862725
+  type: 'test'
+  ...
+# Subtest: trial dashboard links to plans while retaining existing creation restriction
+ok 69 - trial dashboard links to plans while retaining existing creation restriction
+  ---
+  duration_ms: 1.16518
+  type: 'test'
+  ...
+# Subtest: future feature proposals separated from current offer
+ok 70 - future feature proposals separated from current offer
+  ---
+  duration_ms: 0.29279
+  type: 'test'
+  ...
+1..70
+# tests 70
+# suites 0
+# pass 70
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 703.462039

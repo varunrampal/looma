@@ -1,6 +1,6 @@
 export const CONTACT_TEXT='I agree to be contacted about this enquiry.';
 export const MARKETING_TEXT='I agree to receive optional marketing messages.';
-export type PublicForm={id:string;businessName:string;title:string;description:string;color:string;services:string[];askPhone:boolean;askPostal:boolean;askTiming:boolean;askDetails:boolean;marketingOptIn:boolean;privacyUrl:string;privacyNotice?:string|null;revision:number};
+export type PublicForm={id:string;businessName:string;logo:string;theme:'clean'|'soft'|'bold';title:string;description:string;color:string;services:string[];askPhone:boolean;askPostal:boolean;askTiming:boolean;askDetails:boolean;marketingOptIn:boolean;privacyUrl:string;privacyNotice?:string|null;revision:number};
 export type CapturePayload={name:string;email:string;service:string;phone:string;postal:string;timing:string;details:string;source:string;campaign:string;contactConsent:boolean;marketingConsent:boolean};
 export const validId=(v:string)=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 function field(o:Record<string,unknown>,key:string,max:number,required=false){const v=o[key]??'';if(typeof v!=='string'||v.length>max||required&&!v.trim()||v.includes('\0'))throw new Error('Invalid '+key);return v.trim();}
